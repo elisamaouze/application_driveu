@@ -1,0 +1,292 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="driveu_MaouzeRochetteModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="famille">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="libelle" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="image" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="rayon_id" Type="Int32" />
+    <NavigationProperty Name="rayon" Relationship="Self.FK_famille_rayon" FromRole="famille" ToRole="rayon" />
+    <NavigationProperty Name="produit" Relationship="Self.FK_produit_famille" FromRole="famille" ToRole="produit" />
+  </EntityType>
+  <EntityType Name="produit">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="libelle" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <Property Name="prix" Type="Double" />
+    <Property Name="image" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="famille_id" Type="Int32" />
+    <NavigationProperty Name="famille" Relationship="Self.FK_produit_famille" FromRole="produit" ToRole="famille" />
+    <NavigationProperty Name="commande_produit" Relationship="driveu_MaouzeRochetteModel.FK_commandeproduit_produit" FromRole="produit" ToRole="commande_produit" />
+  </EntityType>
+  <EntityType Name="rayon">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="libelle" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="image" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="famille" Relationship="Self.FK_famille_rayon" FromRole="rayon" ToRole="famille" />
+  </EntityType>
+  <Association Name="FK_famille_rayon">
+    <End Role="rayon" Type="Self.rayon" Multiplicity="0..1" />
+    <End Role="famille" Type="Self.famille" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="rayon">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="famille">
+        <PropertyRef Name="rayon_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_produit_famille">
+    <End Role="famille" Type="Self.famille" Multiplicity="0..1" />
+    <End Role="produit" Type="Self.produit" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="famille">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="produit">
+        <PropertyRef Name="famille_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Bdd" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="famille" EntityType="Self.famille" />
+    <EntitySet Name="produit" EntityType="Self.produit" />
+    <EntitySet Name="rayon" EntityType="Self.rayon" />
+    <AssociationSet Name="FK_famille_rayon" Association="Self.FK_famille_rayon">
+      <End Role="rayon" EntitySet="rayon" />
+      <End Role="famille" EntitySet="famille" />
+    </AssociationSet>
+    <AssociationSet Name="FK_produit_famille" Association="Self.FK_produit_famille">
+      <End Role="famille" EntitySet="famille" />
+      <End Role="produit" EntitySet="produit" />
+    </AssociationSet>
+    <EntitySet Name="client" EntityType="driveu_MaouzeRochetteModel.client" />
+    <EntitySet Name="commande" EntityType="driveu_MaouzeRochetteModel.commande" />
+    <EntitySet Name="commande_produit" EntityType="driveu_MaouzeRochetteModel.commande_produit" />
+    <EntitySet Name="jour" EntityType="driveu_MaouzeRochetteModel.jour" />
+    <EntitySet Name="jour_magasin" EntityType="driveu_MaouzeRochetteModel.jour_magasin" />
+    <EntitySet Name="magasin" EntityType="driveu_MaouzeRochetteModel.magasin" />
+    <AssociationSet Name="FK_client_magasin" Association="driveu_MaouzeRochetteModel.FK_client_magasin">
+      <End Role="magasin" EntitySet="magasin" />
+      <End Role="client" EntitySet="client" />
+    </AssociationSet>
+    <AssociationSet Name="FK_commande_client" Association="driveu_MaouzeRochetteModel.FK_commande_client">
+      <End Role="client" EntitySet="client" />
+      <End Role="commande" EntitySet="commande" />
+    </AssociationSet>
+    <AssociationSet Name="FK_commandeproduit_commande" Association="driveu_MaouzeRochetteModel.FK_commandeproduit_commande">
+      <End Role="commande" EntitySet="commande" />
+      <End Role="commande_produit" EntitySet="commande_produit" />
+    </AssociationSet>
+    <AssociationSet Name="FK_commandeproduit_produit" Association="driveu_MaouzeRochetteModel.FK_commandeproduit_produit">
+      <End Role="produit" EntitySet="produit" />
+      <End Role="commande_produit" EntitySet="commande_produit" />
+    </AssociationSet>
+    <AssociationSet Name="FK_jour_magasin_jour" Association="driveu_MaouzeRochetteModel.FK_jour_magasin_jour">
+      <End Role="jour" EntitySet="jour" />
+      <End Role="jour_magasin" EntitySet="jour_magasin" />
+    </AssociationSet>
+    <AssociationSet Name="FK_jourmagasin_magasin" Association="driveu_MaouzeRochetteModel.FK_jourmagasin_magasin">
+      <End Role="magasin" EntitySet="magasin" />
+      <End Role="jour_magasin" EntitySet="jour_magasin" />
+    </AssociationSet>
+    <FunctionImport Name="sp_alterdiagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="version" Mode="In" Type="Int32" />
+      <Parameter Name="definition" Mode="In" Type="Binary" />
+    </FunctionImport>
+    <FunctionImport Name="sp_creatediagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="version" Mode="In" Type="Int32" />
+      <Parameter Name="definition" Mode="In" Type="Binary" />
+    </FunctionImport>
+    <FunctionImport Name="sp_dropdiagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(driveu_MaouzeRochetteModel.sp_helpdiagramdefinition_Result)">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(driveu_MaouzeRochetteModel.sp_helpdiagrams_Result)">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_renamediagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="new_diagramname" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_upgraddiagrams" />
+  </EntityContainer>
+  <EntityType Name="client">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="nom" Type="String" MaxLength="20" FixedLength="true" Unicode="true" />
+    <Property Name="prenom" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+    <Property Name="adresse1" Type="String" MaxLength="50" FixedLength="true" Unicode="true" />
+    <Property Name="adresse2" Type="String" MaxLength="50" FixedLength="true" Unicode="true" />
+    <Property Name="codepostale" Type="String" MaxLength="20" FixedLength="true" Unicode="true" />
+    <Property Name="ville" Type="String" MaxLength="20" FixedLength="true" Unicode="true" />
+    <Property Name="telephone" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+    <Property Name="mail" Type="String" MaxLength="50" FixedLength="true" Unicode="true" />
+    <Property Name="motpasse" Type="String" MaxLength="50" FixedLength="true" Unicode="true" />
+    <Property Name="magasin_id" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="magasin" Relationship="driveu_MaouzeRochetteModel.FK_client_magasin" FromRole="client" ToRole="magasin" />
+    <NavigationProperty Name="commande" Relationship="driveu_MaouzeRochetteModel.FK_commande_client" FromRole="client" ToRole="commande" />
+  </EntityType>
+  <EntityType Name="commande">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="dateheure" Type="DateTime" Precision="7" />
+    <Property Name="dateheureretrait" Type="DateTime" Precision="7" />
+    <Property Name="prepareok" Type="Boolean" Nullable="true" />
+    <Property Name="livreok" Type="Boolean" Nullable="true" />
+    <Property Name="client_id" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="client" Relationship="driveu_MaouzeRochetteModel.FK_commande_client" FromRole="commande" ToRole="client" />
+    <NavigationProperty Name="commande_produit" Relationship="driveu_MaouzeRochetteModel.FK_commandeproduit_commande" FromRole="commande" ToRole="commande_produit" />
+  </EntityType>
+  <EntityType Name="commande_produit">
+    <Key>
+      <PropertyRef Name="commande_id" />
+      <PropertyRef Name="produit_id" />
+    </Key>
+    <Property Name="commande_id" Type="Int32" Nullable="false" />
+    <Property Name="produit_id" Type="Int32" Nullable="false" />
+    <Property Name="quantite" Type="Int32" />
+    <NavigationProperty Name="commande" Relationship="driveu_MaouzeRochetteModel.FK_commandeproduit_commande" FromRole="commande_produit" ToRole="commande" />
+    <NavigationProperty Name="produit" Relationship="driveu_MaouzeRochetteModel.FK_commandeproduit_produit" FromRole="commande_produit" ToRole="produit" />
+  </EntityType>
+  <EntityType Name="jour">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="libelle" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="jour_magasin" Relationship="driveu_MaouzeRochetteModel.FK_jour_magasin_jour" FromRole="jour" ToRole="jour_magasin" />
+  </EntityType>
+  <EntityType Name="jour_magasin">
+    <Key>
+      <PropertyRef Name="magasin_id" />
+      <PropertyRef Name="jour_id" />
+    </Key>
+    <Property Name="magasin_id" Type="Int32" Nullable="false" />
+    <Property Name="jour_id" Type="Int32" Nullable="false" />
+    <Property Name="heuredebut" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+    <Property Name="heurefin" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+    <NavigationProperty Name="jour" Relationship="driveu_MaouzeRochetteModel.FK_jour_magasin_jour" FromRole="jour_magasin" ToRole="jour" />
+    <NavigationProperty Name="magasin" Relationship="driveu_MaouzeRochetteModel.FK_jourmagasin_magasin" FromRole="jour_magasin" ToRole="magasin" />
+  </EntityType>
+  <EntityType Name="magasin">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="nom" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="adresse1" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="adresse2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="codepostal" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ville" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="telephone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="motpasse" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="client" Relationship="driveu_MaouzeRochetteModel.FK_client_magasin" FromRole="magasin" ToRole="client" />
+    <NavigationProperty Name="jour_magasin" Relationship="driveu_MaouzeRochetteModel.FK_jourmagasin_magasin" FromRole="magasin" ToRole="jour_magasin" />
+  </EntityType>
+  <Association Name="FK_client_magasin">
+    <End Type="driveu_MaouzeRochetteModel.magasin" Role="magasin" Multiplicity="1" />
+    <End Type="driveu_MaouzeRochetteModel.client" Role="client" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="magasin">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="client">
+        <PropertyRef Name="magasin_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_commande_client">
+    <End Type="driveu_MaouzeRochetteModel.client" Role="client" Multiplicity="1" />
+    <End Type="driveu_MaouzeRochetteModel.commande" Role="commande" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="client">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="commande">
+        <PropertyRef Name="client_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_commandeproduit_commande">
+    <End Type="driveu_MaouzeRochetteModel.commande" Role="commande" Multiplicity="1" />
+    <End Type="driveu_MaouzeRochetteModel.commande_produit" Role="commande_produit" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="commande">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="commande_produit">
+        <PropertyRef Name="commande_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_commandeproduit_produit">
+    <End Type="driveu_MaouzeRochetteModel.produit" Role="produit" Multiplicity="1" />
+    <End Type="driveu_MaouzeRochetteModel.commande_produit" Role="commande_produit" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="produit">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="commande_produit">
+        <PropertyRef Name="produit_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_jour_magasin_jour">
+    <End Type="driveu_MaouzeRochetteModel.jour" Role="jour" Multiplicity="1" />
+    <End Type="driveu_MaouzeRochetteModel.jour_magasin" Role="jour_magasin" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="jour">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="jour_magasin">
+        <PropertyRef Name="magasin_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_jourmagasin_magasin">
+    <End Type="driveu_MaouzeRochetteModel.magasin" Role="magasin" Multiplicity="1" />
+    <End Type="driveu_MaouzeRochetteModel.jour_magasin" Role="jour_magasin" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="magasin">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="jour_magasin">
+        <PropertyRef Name="magasin_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <ComplexType Name="sp_helpdiagramdefinition_Result">
+    <Property Type="Int32" Name="version" Nullable="true" />
+    <Property Type="Binary" Name="definition" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="sp_helpdiagrams_Result">
+    <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
+    <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
+    <Property Type="Int32" Name="OwnerID" Nullable="false" />
+  </ComplexType>
+</Schema>

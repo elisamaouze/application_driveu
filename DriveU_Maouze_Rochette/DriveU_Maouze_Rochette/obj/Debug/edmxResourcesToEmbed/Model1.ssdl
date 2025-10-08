@@ -1,0 +1,234 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="driveu_MaouzeRochetteModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="client">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="nom" Type="nchar" MaxLength="20" />
+    <Property Name="prenom" Type="nchar" MaxLength="10" />
+    <Property Name="adresse1" Type="nchar" MaxLength="50" />
+    <Property Name="adresse2" Type="nchar" MaxLength="50" />
+    <Property Name="codepostale" Type="nchar" MaxLength="20" />
+    <Property Name="ville" Type="nchar" MaxLength="20" />
+    <Property Name="telephone" Type="nchar" MaxLength="10" />
+    <Property Name="mail" Type="nchar" MaxLength="50" />
+    <Property Name="motpasse" Type="nchar" MaxLength="50" />
+    <Property Name="magasin_id" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="commande">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" Nullable="false" />
+    <Property Name="dateheure" Type="datetime2" Precision="7" />
+    <Property Name="dateheureretrait" Type="datetime2" Precision="7" />
+    <Property Name="prepareok" Type="bit" />
+    <Property Name="livreok" Type="bit" />
+    <Property Name="client_id" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="commande_produit">
+    <Key>
+      <PropertyRef Name="commande_id" />
+      <PropertyRef Name="produit_id" />
+    </Key>
+    <Property Name="commande_id" Type="int" Nullable="false" />
+    <Property Name="produit_id" Type="int" Nullable="false" />
+    <Property Name="quantite" Type="int" />
+  </EntityType>
+  <EntityType Name="famille">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" Nullable="false" />
+    <Property Name="libelle" Type="varchar" MaxLength="100" />
+    <Property Name="image" Type="varchar" MaxLength="50" />
+    <Property Name="rayon_id" Type="int" />
+  </EntityType>
+  <EntityType Name="jour">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" Nullable="false" />
+    <Property Name="libelle" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="jour_magasin">
+    <Key>
+      <PropertyRef Name="magasin_id" />
+      <PropertyRef Name="jour_id" />
+    </Key>
+    <Property Name="magasin_id" Type="int" Nullable="false" />
+    <Property Name="jour_id" Type="int" Nullable="false" />
+    <Property Name="heuredebut" Type="nchar" MaxLength="10" />
+    <Property Name="heurefin" Type="nchar" MaxLength="10" />
+  </EntityType>
+  <EntityType Name="magasin">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="nom" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="adresse1" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="adresse2" Type="varchar" MaxLength="20" />
+    <Property Name="codepostal" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="ville" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="telephone" Type="varchar" MaxLength="20" />
+    <Property Name="motpasse" Type="varchar" MaxLength="20" Nullable="false" />
+  </EntityType>
+  <EntityType Name="produit">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="libelle" Type="varchar" MaxLength="255" />
+    <Property Name="prix" Type="float" />
+    <Property Name="image" Type="varchar" MaxLength="50" />
+    <Property Name="famille_id" Type="int" />
+  </EntityType>
+  <EntityType Name="rayon">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" Nullable="false" />
+    <Property Name="libelle" Type="varchar" MaxLength="100" />
+    <Property Name="image" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <Association Name="FK_client_magasin">
+    <End Role="magasin" Type="Self.magasin" Multiplicity="1" />
+    <End Role="client" Type="Self.client" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="magasin">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="client">
+        <PropertyRef Name="magasin_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_commande_client">
+    <End Role="client" Type="Self.client" Multiplicity="1" />
+    <End Role="commande" Type="Self.commande" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="client">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="commande">
+        <PropertyRef Name="client_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_commandeproduit_commande">
+    <End Role="commande" Type="Self.commande" Multiplicity="1" />
+    <End Role="commande_produit" Type="Self.commande_produit" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="commande">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="commande_produit">
+        <PropertyRef Name="commande_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_commandeproduit_produit">
+    <End Role="produit" Type="Self.produit" Multiplicity="1" />
+    <End Role="commande_produit" Type="Self.commande_produit" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="produit">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="commande_produit">
+        <PropertyRef Name="produit_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_famille_rayon">
+    <End Role="rayon" Type="Self.rayon" Multiplicity="0..1" />
+    <End Role="famille" Type="Self.famille" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="rayon">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="famille">
+        <PropertyRef Name="rayon_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_produit_famille">
+    <End Role="famille" Type="Self.famille" Multiplicity="0..1" />
+    <End Role="produit" Type="Self.produit" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="famille">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="produit">
+        <PropertyRef Name="famille_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
+  <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+    <Parameter Name="version" Type="int" Mode="In" />
+    <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+  </Function>
+  <Function Name="sp_creatediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+    <Parameter Name="version" Type="int" Mode="In" />
+    <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+  </Function>
+  <Function Name="sp_dropdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_helpdiagramdefinition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_helpdiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_renamediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+    <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <EntityContainer Name="driveu_MaouzeRochetteModelStoreContainer">
+    <EntitySet Name="client" EntityType="Self.client" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="commande" EntityType="Self.commande" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="commande_produit" EntityType="Self.commande_produit" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="famille" EntityType="Self.famille" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="jour" EntityType="Self.jour" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="jour_magasin" EntityType="Self.jour_magasin" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="magasin" EntityType="Self.magasin" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="produit" EntityType="Self.produit" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="rayon" EntityType="Self.rayon" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_client_magasin" Association="Self.FK_client_magasin">
+      <End Role="magasin" EntitySet="magasin" />
+      <End Role="client" EntitySet="client" />
+    </AssociationSet>
+    <AssociationSet Name="FK_commande_client" Association="Self.FK_commande_client">
+      <End Role="client" EntitySet="client" />
+      <End Role="commande" EntitySet="commande" />
+    </AssociationSet>
+    <AssociationSet Name="FK_commandeproduit_commande" Association="Self.FK_commandeproduit_commande">
+      <End Role="commande" EntitySet="commande" />
+      <End Role="commande_produit" EntitySet="commande_produit" />
+    </AssociationSet>
+    <AssociationSet Name="FK_commandeproduit_produit" Association="Self.FK_commandeproduit_produit">
+      <End Role="produit" EntitySet="produit" />
+      <End Role="commande_produit" EntitySet="commande_produit" />
+    </AssociationSet>
+    <AssociationSet Name="FK_famille_rayon" Association="Self.FK_famille_rayon">
+      <End Role="rayon" EntitySet="rayon" />
+      <End Role="famille" EntitySet="famille" />
+    </AssociationSet>
+    <AssociationSet Name="FK_produit_famille" Association="Self.FK_produit_famille">
+      <End Role="famille" EntitySet="famille" />
+      <End Role="produit" EntitySet="produit" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

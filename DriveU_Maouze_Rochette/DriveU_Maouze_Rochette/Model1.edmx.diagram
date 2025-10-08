@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="39b2935cbf854c6294e3fbb7eb283e60" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="driveu_MaouzeRochetteModel.famille" Width="1.5" PointX="3" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="driveu_MaouzeRochetteModel.produit" Width="1.5" PointX="5.25" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="driveu_MaouzeRochetteModel.rayon" Width="1.5" PointX="0.75" PointY="3.875" IsExpanded="true" />
+        <AssociationConnector Association="driveu_MaouzeRochetteModel.FK_famille_rayon" ManuallyRouted="false" />
+        <AssociationConnector Association="driveu_MaouzeRochetteModel.FK_produit_famille" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="driveu_MaouzeRochetteModel.client" Width="1.5" PointX="3" PointY="9.5" />
+        <EntityTypeShape EntityType="driveu_MaouzeRochetteModel.commande" Width="1.5" PointX="6" PointY="9.25" />
+        <EntityTypeShape EntityType="driveu_MaouzeRochetteModel.commande_produit" Width="1.5" PointX="8.125" PointY="5.625" />
+        <EntityTypeShape EntityType="driveu_MaouzeRochetteModel.jour" Width="1.5" PointX="0.75" PointY="11.625" />
+        <EntityTypeShape EntityType="driveu_MaouzeRochetteModel.jour_magasin" Width="1.5" PointX="3" PointY="6.25" />
+        <EntityTypeShape EntityType="driveu_MaouzeRochetteModel.magasin" Width="1.5" PointX="0.75" PointY="6.875" />
+        <AssociationConnector Association="driveu_MaouzeRochetteModel.FK_client_magasin" />
+        <AssociationConnector Association="driveu_MaouzeRochetteModel.FK_commande_client" />
+        <AssociationConnector Association="driveu_MaouzeRochetteModel.FK_commandeproduit_commande" />
+        <AssociationConnector Association="driveu_MaouzeRochetteModel.FK_commandeproduit_produit" />
+        <AssociationConnector Association="driveu_MaouzeRochetteModel.FK_jour_magasin_jour" />
+        <AssociationConnector Association="driveu_MaouzeRochetteModel.FK_jourmagasin_magasin" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

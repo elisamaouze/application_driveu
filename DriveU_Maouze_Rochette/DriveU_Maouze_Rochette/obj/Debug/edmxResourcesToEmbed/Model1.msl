@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="driveu_MaouzeRochetteModelStoreContainer" CdmEntityContainer="Bdd">
+    <EntitySetMapping Name="famille">
+      <EntityTypeMapping TypeName="driveu_MaouzeRochetteModel.famille">
+        <MappingFragment StoreEntitySet="famille">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="libelle" ColumnName="libelle" />
+          <ScalarProperty Name="image" ColumnName="image" />
+          <ScalarProperty Name="rayon_id" ColumnName="rayon_id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="produit">
+      <EntityTypeMapping TypeName="driveu_MaouzeRochetteModel.produit">
+        <MappingFragment StoreEntitySet="produit">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="libelle" ColumnName="libelle" />
+          <ScalarProperty Name="prix" ColumnName="prix" />
+          <ScalarProperty Name="image" ColumnName="image" />
+          <ScalarProperty Name="famille_id" ColumnName="famille_id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="rayon">
+      <EntityTypeMapping TypeName="driveu_MaouzeRochetteModel.rayon">
+        <MappingFragment StoreEntitySet="rayon">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="libelle" ColumnName="libelle" />
+          <ScalarProperty Name="image" ColumnName="image" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="client">
+      <EntityTypeMapping TypeName="driveu_MaouzeRochetteModel.client">
+        <MappingFragment StoreEntitySet="client">
+          <ScalarProperty Name="magasin_id" ColumnName="magasin_id" />
+          <ScalarProperty Name="motpasse" ColumnName="motpasse" />
+          <ScalarProperty Name="mail" ColumnName="mail" />
+          <ScalarProperty Name="telephone" ColumnName="telephone" />
+          <ScalarProperty Name="ville" ColumnName="ville" />
+          <ScalarProperty Name="codepostale" ColumnName="codepostale" />
+          <ScalarProperty Name="adresse2" ColumnName="adresse2" />
+          <ScalarProperty Name="adresse1" ColumnName="adresse1" />
+          <ScalarProperty Name="prenom" ColumnName="prenom" />
+          <ScalarProperty Name="nom" ColumnName="nom" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="commande">
+      <EntityTypeMapping TypeName="driveu_MaouzeRochetteModel.commande">
+        <MappingFragment StoreEntitySet="commande">
+          <ScalarProperty Name="client_id" ColumnName="client_id" />
+          <ScalarProperty Name="livreok" ColumnName="livreok" />
+          <ScalarProperty Name="prepareok" ColumnName="prepareok" />
+          <ScalarProperty Name="dateheureretrait" ColumnName="dateheureretrait" />
+          <ScalarProperty Name="dateheure" ColumnName="dateheure" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="commande_produit">
+      <EntityTypeMapping TypeName="driveu_MaouzeRochetteModel.commande_produit">
+        <MappingFragment StoreEntitySet="commande_produit">
+          <ScalarProperty Name="quantite" ColumnName="quantite" />
+          <ScalarProperty Name="produit_id" ColumnName="produit_id" />
+          <ScalarProperty Name="commande_id" ColumnName="commande_id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="jour">
+      <EntityTypeMapping TypeName="driveu_MaouzeRochetteModel.jour">
+        <MappingFragment StoreEntitySet="jour">
+          <ScalarProperty Name="libelle" ColumnName="libelle" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="jour_magasin">
+      <EntityTypeMapping TypeName="driveu_MaouzeRochetteModel.jour_magasin">
+        <MappingFragment StoreEntitySet="jour_magasin">
+          <ScalarProperty Name="heurefin" ColumnName="heurefin" />
+          <ScalarProperty Name="heuredebut" ColumnName="heuredebut" />
+          <ScalarProperty Name="jour_id" ColumnName="jour_id" />
+          <ScalarProperty Name="magasin_id" ColumnName="magasin_id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="magasin">
+      <EntityTypeMapping TypeName="driveu_MaouzeRochetteModel.magasin">
+        <MappingFragment StoreEntitySet="magasin">
+          <ScalarProperty Name="motpasse" ColumnName="motpasse" />
+          <ScalarProperty Name="telephone" ColumnName="telephone" />
+          <ScalarProperty Name="ville" ColumnName="ville" />
+          <ScalarProperty Name="codepostal" ColumnName="codepostal" />
+          <ScalarProperty Name="adresse2" ColumnName="adresse2" />
+          <ScalarProperty Name="adresse1" ColumnName="adresse1" />
+          <ScalarProperty Name="nom" ColumnName="nom" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="driveu_MaouzeRochetteModel.Store.sp_alterdiagram" />
+    <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="driveu_MaouzeRochetteModel.Store.sp_creatediagram" />
+    <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="driveu_MaouzeRochetteModel.Store.sp_dropdiagram" />
+    <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="driveu_MaouzeRochetteModel.Store.sp_helpdiagramdefinition">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="driveu_MaouzeRochetteModel.sp_helpdiagramdefinition_Result">
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="driveu_MaouzeRochetteModel.Store.sp_helpdiagrams">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="driveu_MaouzeRochetteModel.sp_helpdiagrams_Result">
+          <ScalarProperty Name="Database" ColumnName="Database" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="Owner" ColumnName="Owner" />
+          <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="driveu_MaouzeRochetteModel.Store.sp_renamediagram" />
+    <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="driveu_MaouzeRochetteModel.Store.sp_upgraddiagrams" />
+  </EntityContainerMapping>
+</Mapping>
